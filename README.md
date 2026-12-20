@@ -1,5 +1,3 @@
-# akhsyz
-
 ![Faaiz Akhsya · Full-stack development & applied data](./profile-banner.png)
 
 I’m an Informatics Engineering student at Politeknik Negeri Bandung. I’m interested in full-stack development and data analytics, especially how software and data can simplify the way people work. I also enjoy the team side of building software, from planning a project to getting it ready for users.
@@ -36,9 +34,4 @@ I’m developing a custom **Odoo 19 Community** module for purchase order approv
 
 ## GitHub activity
 
-<a href="https://github.com/akhsyz?tab=overview#js-contribution-activity-description">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://streak-stats.demolab.com/?user=akhsyz&amp;background=151F34&amp;border=33466B&amp;stroke=33466B&amp;ring=8BA7FF&amp;fire=8BA7FF&amp;currStreakNum=F4F1E9&amp;sideNums=F4F1E9&amp;currStreakLabel=B8C8FF&amp;sideLabels=EFF3FF&amp;dates=B7C3DD&amp;border_radius=8&amp;card_width=610&amp;disable_animations=true&amp;timezone=Asia%2FJakarta">
-    <img src="https://streak-stats.demolab.com/?user=akhsyz&amp;background=F4F1E9&amp;border=CEC8BD&amp;stroke=CEC8BD&amp;ring=1748E8&amp;fire=1748E8&amp;currStreakNum=141C28&amp;sideNums=141C28&amp;currStreakLabel=1439BF&amp;sideLabels=141C28&amp;dates=404B5C&amp;border_radius=8&amp;card_width=610&amp;disable_animations=true&amp;timezone=Asia%2FJakarta" alt="GitHub contribution stats for akhsyz, including total contributions, current streak, and longest streak">
-  </picture>
-</a>
+[![GitHub activity card for akhsyz, with cumulative and annual contribution totals](./github-activity.png)](https://github.com/akhsyz?tab=overview#js-contribution-activity-description)

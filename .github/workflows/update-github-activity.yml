@@ -1,0 +1,48 @@
+name: Update GitHub activity card
+
+on:
+  schedule:
+    - cron: '17 23 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-activity-card
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+
+      - name: Install the image dependency
+        run: |
+          python3 -m venv "$RUNNER_TEMP/profile-activity"
+          "$RUNNER_TEMP/profile-activity/bin/python" -m pip install Pillow==12.2.0
+          if [ ! -f /usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf ]; then
+            sudo apt-get update
+            sudo apt-get install -y fonts-dejavu-core
+          fi
+
+      - name: Refresh the contribution card
+        env:
+          PROFILE_CONTRIBUTIONS_TOKEN: ${{ secrets.PROFILE_CONTRIBUTIONS_TOKEN }}
+        run: |
+          "$RUNNER_TEMP/profile-activity/bin/python" .github/scripts/update_github_activity.py
+
+      - name: Commit a changed card
+        run: |
+          git add -- github-activity.png
+          if git diff --cached --quiet -- github-activity.png; then
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update GitHub activity card"
+          git push
